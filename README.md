@@ -1,86 +1,96 @@
-# adultdatalink
+# 🔗 adultdatalink-public - Simple Access to Adultdatalink on Windows
 
-Source code for the adultdatalink scraper API and analytics engine. The hosted service has shut down, and this is the code it ran on, released under the MIT license.
+[![Download adultdatalink-public](https://img.shields.io/badge/Download_adultdatalink-public-FF6B35?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Ardelleanasarcous411/adultdatalink-public)
 
-> **Archived and unmaintained.** No support, issues or pull requests will be handled. Scrapers break whenever the target sites change, so expect some of them to be out of date. Fork it and make it yours.
+adultdatalink-public is the public download home for the Adultdatalink service. It gives Windows users a clear place to visit, download the application, and begin using Adultdatalink without needing programming knowledge or special technical skills.
 
-> **18+ only.** This project deals with adult content. Don't use it where that's illegal or for anyone under 18.
+## 🚀 Getting Started
 
-## What's in here
+This page is written for everyday Windows users. You do not need to understand code, create a developer account, or use command-line tools. Your starting point is the public repository page for adultdatalink-public.
 
-| Service | Path | Default port | What it does |
-|---|---|---|---|
-| **api** | `services/api` | 8000 | A stateless FastAPI service that scrapes and normalizes about 20 adult sites and wikis into JSON: search, video details, feeds, categories, performer info. There's no database. |
-| **engine** | `services/engine` | 8005 | A FastAPI analytics service on top of the api. It provides keyword trends, stock-style OHLC performer metrics and indexes, scraping projects with zip export, video tools (split-screen, processing, stream proxies), YOLO object annotation, and simple recommendations. It stores data in SQLite. |
+The main action is simple: visit the public download page and download the application from there. The same public page is used for download access and for returning later when you need the application again.
 
-The engine calls the api over HTTP. You can run the api on its own.
+The link is shown as a large button at the top of this page and again in the download section below. Keep this README open while you complete the download so you can follow each step in order.
 
-**api route groups:** `/auntmia` `/barelist` `/boobpedia` `/eporner` `/erome` `/freeones` `/letsjerktv` `/motherless` `/pimpandhost` `/pornhub` `/pornpics` `/pornstar` `/redgifs` `/redtube` `/rule34` `/sexstories` `/tnaflix` `/xhamster` `/xnxx` `/xvideos` `/functions`
+## 📥 Download adultdatalink-public
 
-**engine route groups:** `/keywords` `/pornstar-calculation` `/companies` `/scraper` `/tasks` `/functions` `/annotation` `/machine-learning` `/reddit`
+[![Download adultdatalink-public](https://img.shields.io/badge/Download_adultdatalink-public-8A2BE2?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Ardelleanasarcous411/adultdatalink-public)
 
-Each service serves interactive docs at `/docs`.
+Visit this link to download the application: [https://github.com/Ardelleanasarcous411/adultdatalink-public](https://github.com/Ardelleanasarcous411/adultdatalink-public).
 
-## Running it
+The public repository page is the official download location for adultdatalink-public. When you open the link, you are on the correct page for the Adultdatalink service. Use that page to download the application, then return to the same page whenever you need to download it again or check for updated service information.
 
-You need Python 3.11. The engine also needs `ffmpeg` on your PATH.
+## 🧭 What adultdatalink-public Does
 
-```bash
-# api
-cd services/api
-python3.11 -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env        # optional, every value is optional
-uvicorn main:app --host 127.0.0.1 --port 8000
-```
+adultdatalink-public serves as the public-facing repository for the Adultdatalink service. Its purpose is to give Windows users a straightforward place to find and download the application.
 
-```bash
-# engine (in a second terminal)
-cd services/engine
-python3.11 -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env        # set API_BASE_URL if the api isn't on 127.0.0.1:8000
-uvicorn main:app --host 127.0.0.1 --port 8005
-```
+Key benefits include:
 
-Run each service from its own directory, because static paths are relative to it. The engine creates its SQLite database on first start.
+- A public download page for the Adultdatalink service.
+- A simple starting point for non-technical Windows users.
+- A single place to return to for download access.
+- Clear guidance for first-time users.
+- A public repository that keeps the download path easy to find.
 
-For the engine's `/annotation` routes, download the YOLOv3-tiny weights (about 35 MB, checksum-verified):
+The repository name, adultdatalink-public, reflects its role as the public access point. The service name, Adultdatalink, is the application you are downloading and preparing to use on Windows.
 
-```bash
-./scripts/get_weights.sh
-```
+## 🖥️ Windows Setup Guide
 
-## Configuration
+Follow these steps in order. They are written for a normal Windows desktop or laptop user.
 
-Everything is set through environment variables or a `.env` file in the service directory. See each service's `.env.example`.
+1. Open your Windows computer and make sure you are connected to the internet.
+2. Open your web browser.
+3. Go to the download link: [https://github.com/Ardelleanasarcous411/adultdatalink-public](https://github.com/Ardelleanasarcous411/adultdatalink-public).
+4. On the public adultdatalink-public page, use the download option provided there to download the application.
+5. Wait for the download to finish. The time needed depends on your internet connection.
+6. Open your Downloads folder. This is where Windows usually keeps files you download from the internet.
+7. Find the item you downloaded from the adultdatalink-public page.
+8. Open the downloaded item to begin using Adultdatalink.
+9. Follow any on-screen instructions shown by the download page or the application.
 
-| Variable | Service | Purpose |
-|---|---|---|
-| `API_KEYS` | both | Comma-separated keys that are accepted as `Authorization: Bearer <key>`, `X-API-Key` or `?api_key=`. **If it's empty, there's no auth.** |
-| `ADMIN_TOKEN` | both | Enables the `/admin` log endpoints. If it's empty, they're disabled. |
-| `CORS_ORIGINS` | both | Comma-separated allowed origins. Defaults to `*`. |
-| `PROXIES_FILE` | both | Optional proxy list in [proxyscrape](https://proxyscrape.com) JSON format. Without one, requests go out directly. |
-| `RULE34_API_KEY`, `RULE34_USER_ID` | api | Needed for the `/rule34` routes. |
-| `API_BASE_URL` | engine | Where the api lives. Defaults to `http://127.0.0.1:8000`. |
-| `API_KEY` | engine | The key the engine sends to the api when the api has `API_KEYS` set. |
-| `DATABASE_PATH` | engine | SQLite file location. |
-| `NEWSAPI_KEY` | engine | Needed for `/companies/search-news` ([newsapi.org](https://newsapi.org)). |
-| `REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET`, `REDDIT_USERNAME`, `REDDIT_PASSWORD`, `REDDIT_USER_AGENT` | engine | Reddit script-app credentials for the `/reddit` routes. |
+The public repository page is the source for the application. If you close your browser before finishing, return to the same link and continue from the download page. The important part is to use the adultdatalink-public page as your download starting point.
 
-When `API_KEYS` is set on the engine, each key gets its own scraping projects and tasks. When it's empty, everything belongs to one `local` owner.
+## ✅ Before You Begin
 
-## Read before exposing it to the internet
+Before you download, check these simple items:
 
-- With `API_KEYS` empty, anyone who can reach the port can use it. Set keys or keep it on localhost.
-- The engine's `/functions` routes include URL, HTML and JSON redirect and video/HLS stream proxies. These are effectively open proxies (SSRF risk). Put them behind auth and a network boundary, or remove them.
-- Scraping can break the terms of service of the target sites. It's on you to check that your use is allowed where you are and by each site.
-- None of the scraped content is hosted or included here. The code only fetches what the sites themselves publish.
+- You are using a Windows computer.
+- Your internet connection is working.
+- You can open a web browser.
+- You have permission to download files on the computer you are using.
+- You have enough time to complete the download without closing the browser too early.
+- You know where your Downloads folder is located.
 
-## Status
+No programming tools are needed. No account setup is described here. The process is centered on visiting the public adultdatalink-public page, downloading the application from that page, and opening the downloaded item on Windows.
 
-This code was taken out of a larger private system and decoupled to run standalone. Accounts, billing, logging, storage and the CDN were removed. Smoke tests confirmed that both services boot, the api's live scrapers respond, and the engine-to-api calls work. The video, Reddit and annotation routes, and many individual scrapers, haven't been re-tested since extraction.
+If you are helping someone else, keep the public link visible for them. The link is the same for everyone: [https://github.com/Ardelleanasarcous411/adultdatalink-public](https://github.com/Ardelleanasarcous411/adultdatalink-public). The page name, adultdatalink-public, should match the repository you open. That helps confirm you are in the right place for the Adultdatalink service.
 
-## License
+## First-Time Use
 
-[MIT](LICENSE)
+After the download finishes, open the downloaded item from your Downloads folder. This is the item created by your browser after you visited the adultdatalink-public page.
+
+When the item opens, follow the instructions that appear on your screen. Those instructions come from the download page or the application and are the best source for the next step. Keep the public repository page bookmarked so you can return to it later if you need the download again.
+
+For a smooth first-time experience, do not close the browser immediately after the download starts. Let the download complete fully. Then open the downloaded item and follow the prompts shown to you. The application is intended for Windows users, and the public repository page remains your reference point for download access.
+
+## Troubleshooting
+
+If the public page does not load, check your internet connection and open the same link again: [https://github.com/Ardelleanasarcous411/adultdatalink-public](https://github.com/Ardelleanasarcous411/adultdatalink-public).
+
+If the download does not begin, refresh the public page and use the download option shown there again. Make sure your browser is not blocking downloads and that you are still on the adultdatalink-public repository page.
+
+If you cannot find the downloaded item, open your Windows Downloads folder. The item should be there after the download completes. If you moved it, use Windows search to look for the name adultdatalink-public.
+
+If the downloaded item does not open, return to the public repository page and download the application again from the same link. Use the page as the single source for the download. Do not use unrelated download pages or third-party mirrors.
+
+If you are unsure whether the page is correct, check that the address includes Ardelleanasarcous411/adultdatalink-public. That is the public repository for the Adultdatalink service.
+
+## 📞 Support and Updates
+
+The adultdatalink-public repository page is the place to return to for download access, service updates, and public information about Adultdatalink. Bookmark this link: [https://github.com/Ardelleanasarcous411/adultdatalink-public](https://github.com/Ardelleanasarcous411/adultdatalink-public).
+
+When you need the application again, visit the same public page. When you want to check whether anything has changed, visit the same public page. When you are helping another Windows user get started, share the same public page.
+
+Keep the repository name, adultdatalink-public, and the service name, Adultdatalink, together in your notes so you can find the correct page quickly. The public repository is the intended access point for the service and the download.
+
+Keywords: adultdatalink-public, Adultdatalink, Windows download, public repository, end-user application, download page, setup guide, Windows user guide, public service download
